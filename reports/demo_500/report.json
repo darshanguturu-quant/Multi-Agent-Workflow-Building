@@ -1,0 +1,115 @@
+{
+  "target_url": "http://127.0.0.1:62565/error-500",
+  "timestamp": "2026-10-15T14:39:50.995231+00:00",
+  "overall_score": 50.0,
+  "status_tier": "CRITICAL",
+  "sub_scores": {
+    "reachability": 0.0,
+    "security": 25.0,
+    "performance": 100.0,
+    "client_integrity": 95.0
+  },
+  "observed_evidence": {
+    "target_url": "http://127.0.0.1:62565/error-500",
+    "resolved_ip": "127.0.0.1",
+    "dns": {
+      "domain": "127.0.0.1",
+      "resolved_ips": [
+        "127.0.0.1"
+      ],
+      "cnames": [],
+      "latency_ms": 0.0,
+      "status": "PASS",
+      "error": null
+    },
+    "ssl": {
+      "hostname": "http://127.0.0.1:62565/error-500",
+      "is_valid": false,
+      "issuer": null,
+      "subject": null,
+      "sans": [],
+      "valid_from": null,
+      "valid_to": null,
+      "days_until_expiration": null,
+      "tls_version": null,
+      "cipher": null,
+      "status": "PASS",
+      "error": "Plaintext HTTP protocol (No SSL)"
+    },
+    "http": {
+      "url": "http://127.0.0.1:62565/error-500",
+      "final_url": "http://127.0.0.1:62565/error-500",
+      "status_code": 500,
+      "ttfb_ms": 8.77,
+      "total_latency_ms": 8.92,
+      "content_type": "text/plain; charset=utf-8",
+      "content_length": 46,
+      "redirect_chain": [],
+      "security_headers": {
+        "strict-transport-security": null,
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null
+      },
+      "missing_security_headers": [
+        "strict-transport-security",
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy"
+      ],
+      "is_spa": false,
+      "spa_markers": [],
+      "status": "FAIL",
+      "error": "Server returned error status code: 500"
+    },
+    "browser": {
+      "executed": true,
+      "reason_for_execution": "HTTP error status code encountered: 500",
+      "page_title": "",
+      "dom_hydrated": true,
+      "console_errors": [
+        {
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+          "location": "http://127.0.0.1:62565/error-500:0"
+        }
+      ],
+      "uncaught_exceptions": [],
+      "failed_requests": [],
+      "screenshot_path": "C:\\Users\\sreej\\Downloads\\Multi-Agent Workflow Building\\reports\\demo_500\\screenshots\\screenshot_1792075192.png",
+      "interactive_elements_count": 0,
+      "render_duration_ms": 1139.32,
+      "status": "WARN",
+      "error": null
+    },
+    "raw_telemetry": {}
+  },
+  "inferred_explanations": {
+    "triage_triggered": true,
+    "triage_trigger_reason": "HTTP error response: 500",
+    "reasoning_engine": "deterministic-fallback",
+    "diagnosis": {
+      "root_cause": "Upstream server responded with 500: Backend application unhandled exception, uncaught runtime error, or database connection crash.",
+      "incident_category": "SERVER_INTERNAL_ERROR",
+      "severity": "CRITICAL",
+      "impact_assessment": "End users receive error pages or broken API responses. Core transactional flows are non-functional.",
+      "remediation_steps": [
+        "Inspect backend service logs: 'journalctl -u backend.service -n 100 --no-pager' or 'docker logs <container>'",
+        "Check upstream reverse proxy upstream status and connection pool limits",
+        "Verify database connection pools, memory pressure, and restart crashed application workers"
+      ]
+    },
+    "confidence_score": 0.9
+  },
+  "cost_metrics": {
+    "tier1_requests_count": 2,
+    "tier2_browser_launched": true,
+    "tier3_llm_invoked": false,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 0.000504
+  },
+  "total_execution_ms": 5469.29
+}

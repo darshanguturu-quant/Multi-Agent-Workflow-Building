@@ -1,0 +1,16 @@
+# Fill this in before you submit -- our evaluator runs these commands
+# EXACTLY as written, in this order, from a fresh checkout of your fork.
+# Keep every command non-interactive (no prompts) and idempotent.
+
+setup_commands:
+  - "pip install -r requirements.txt"
+
+run_commands:
+  - "python src/main.py --help"
+  - "python src/main.py init"
+  - "python src/main.py demo"
+
+test_commands:
+  - "pytest tests/ -v"
+
+notes: "Fully self-contained, local DocuSign-like tool and legal agreements management agent. Implements cryptographic SHA-256 digital signing, tamper detection, autonomous clause risk analysis, redline generation, and grounded obligation search. 100% offline-capable, zero external cloud dependencies or paid API keys required."

@@ -1,0 +1,15 @@
+# Fill this in before you submit -- our evaluator runs these commands
+# EXACTLY as written, in this order, from a fresh checkout of your fork.
+# Keep every command non-interactive (no prompts) and idempotent.
+
+setup_commands:
+  - "pip install -r requirements.txt"
+  - "python -m playwright install chromium"
+
+run_commands:
+  - "python src/main.py --help"
+  - "python src/main.py --url https://example.com --output-dir reports"
+  - "python src/main.py demo --output-dir reports"
+
+test_commands:
+  - "pytest tests/ -v"

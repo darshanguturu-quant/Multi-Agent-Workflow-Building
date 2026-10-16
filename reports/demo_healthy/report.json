@@ -1,0 +1,103 @@
+{
+  "target_url": "http://127.0.0.1:62565/healthy",
+  "timestamp": "2026-10-15T14:39:38.477770+00:00",
+  "overall_score": 81.25,
+  "status_tier": "DEGRADED",
+  "sub_scores": {
+    "reachability": 100.0,
+    "security": 25.0,
+    "performance": 100.0,
+    "client_integrity": 100.0
+  },
+  "observed_evidence": {
+    "target_url": "http://127.0.0.1:62565/healthy",
+    "resolved_ip": "127.0.0.1",
+    "dns": {
+      "domain": "127.0.0.1",
+      "resolved_ips": [
+        "127.0.0.1"
+      ],
+      "cnames": [],
+      "latency_ms": 0.0,
+      "status": "PASS",
+      "error": null
+    },
+    "ssl": {
+      "hostname": "http://127.0.0.1:62565/healthy",
+      "is_valid": false,
+      "issuer": null,
+      "subject": null,
+      "sans": [],
+      "valid_from": null,
+      "valid_to": null,
+      "days_until_expiration": null,
+      "tls_version": null,
+      "cipher": null,
+      "status": "PASS",
+      "error": "Plaintext HTTP protocol (No SSL)"
+    },
+    "http": {
+      "url": "http://127.0.0.1:62565/healthy",
+      "final_url": "http://127.0.0.1:62565/healthy",
+      "status_code": 200,
+      "ttfb_ms": 1.85,
+      "total_latency_ms": 1.93,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": 122,
+      "redirect_chain": [],
+      "security_headers": {
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'self'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "missing_security_headers": [],
+      "is_spa": false,
+      "spa_markers": [],
+      "status": "PASS",
+      "error": null
+    },
+    "browser": {
+      "executed": false,
+      "reason_for_execution": "Fast-path: Static site passed Tier 1 without requiring browser execution",
+      "page_title": null,
+      "dom_hydrated": true,
+      "console_errors": [],
+      "uncaught_exceptions": [],
+      "failed_requests": [],
+      "screenshot_path": null,
+      "interactive_elements_count": 0,
+      "render_duration_ms": 0.0,
+      "status": "PASS",
+      "error": null
+    },
+    "raw_telemetry": {}
+  },
+  "inferred_explanations": {
+    "triage_triggered": true,
+    "triage_trigger_reason": "Sub-score degradation detected (minimum dimension score: 25.0/100)",
+    "reasoning_engine": "deterministic-fallback",
+    "diagnosis": {
+      "root_cause": "Security posture deficiency: target website is missing recommended OWASP defense-in-depth headers.",
+      "incident_category": "CONFIG_DEFECT",
+      "severity": "LOW",
+      "impact_assessment": "Increased vulnerability to clickjacking, MIME-sniffing, and cross-site scripting (XSS) vectors.",
+      "remediation_steps": [
+        "Configure Strict-Transport-Security (HSTS) with 'max-age=31536000; includeSubDomains'",
+        "Add 'X-Content-Type-Options: nosniff' and 'X-Frame-Options: SAMEORIGIN'",
+        "Deploy a restrictive Content-Security-Policy (CSP) header"
+      ]
+    },
+    "confidence_score": 0.9
+  },
+  "cost_metrics": {
+    "tier1_requests_count": 2,
+    "tier2_browser_launched": false,
+    "tier3_llm_invoked": false,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 4e-6
+  },
+  "total_execution_ms": 5803.06
+}

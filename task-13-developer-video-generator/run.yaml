@@ -1,0 +1,15 @@
+# Fill this in before you submit -- our evaluator runs these commands
+# EXACTLY as written, in this order, from a fresh checkout of your fork.
+# Keep every command non-interactive (no prompts) and idempotent.
+
+setup_commands:
+  - "pip install -r requirements.txt"
+
+run_commands:
+  - "python src/main.py --help"
+  - "python src/main.py demo"
+
+test_commands:
+  - "pytest tests/ -v"
+
+notes: "Developer Video Generator & Multimodal Retrieval Engine. Deterministic 1080p rendering, local SAPI5/silent TTS, strictly under 60 seconds duration, and semantic timestamped retrieval. 100% offline."

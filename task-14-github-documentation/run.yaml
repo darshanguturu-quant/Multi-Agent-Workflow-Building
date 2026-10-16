@@ -1,0 +1,15 @@
+# Fill this in before you submit -- our evaluator runs these commands
+# EXACTLY as written, in this order, from a fresh checkout of your fork.
+# Keep every command non-interactive (no prompts) and idempotent.
+
+setup_commands:
+  - "pip install -r requirements.txt"
+
+run_commands:
+  - "python src/main.py --help"
+  - "python src/main.py demo"
+
+test_commands:
+  - "pytest tests/ -v"
+
+notes: "Fully self-contained, offline-capable GitHub Documentation Agent with AST drift detection, surgical patch synthesizer, and developer discovery engine. No external API keys or GPU required."

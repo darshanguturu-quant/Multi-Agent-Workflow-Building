@@ -1,0 +1,17 @@
+# Fill this in before you submit -- our evaluator runs these commands
+# EXACTLY as written, in this order, from a fresh checkout of your fork.
+# Keep every command non-interactive (no prompts) and idempotent.
+
+setup_commands:
+  - "pip install -r requirements.txt"
+
+run_commands:
+  - "python src/main.py --help"
+  - "python src/main.py sample-data"
+  - "python src/main.py analyze --export-json reports/burn_rate_report.json --export-md reports/burn_rate_report.md"
+  - "python src/main.py verify-audit"
+
+test_commands:
+  - "pytest tests/ -v"
+
+notes: "The solution executes a 100% deterministic financial arithmetic engine and uses a thin LLM layer (claude -p via CLAUDE_KEY) strictly for semantic column mapping and narrative drafting with complete deterministic fallback when offline or without CLAUDE_KEY."

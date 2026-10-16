@@ -1,0 +1,115 @@
+{
+  "target_url": "https://example.com",
+  "timestamp": "2026-10-15T14:44:44.967613+00:00",
+  "overall_score": 87.5,
+  "status_tier": "HEALTHY",
+  "sub_scores": {
+    "reachability": 100.0,
+    "security": 50.0,
+    "performance": 100.0,
+    "client_integrity": 100.0
+  },
+  "observed_evidence": {
+    "target_url": "https://example.com",
+    "resolved_ip": "2606:4700:10::6814:179a",
+    "dns": {
+      "domain": "example.com",
+      "resolved_ips": [
+        "104.20.23.154",
+        "172.66.147.243",
+        "2606:4700:10::6814:179a",
+        "2606:4700:10::ac42:93f3"
+      ],
+      "cnames": [],
+      "latency_ms": 52.09,
+      "status": "PASS",
+      "error": null
+    },
+    "ssl": {
+      "hostname": "example.com",
+      "is_valid": true,
+      "issuer": "SSL Corporation",
+      "subject": "example.com",
+      "sans": [
+        "example.com",
+        "*.example.com"
+      ],
+      "valid_from": "2026-09-26T22:49:11+00:00",
+      "valid_to": "2026-12-25T22:56:35+00:00",
+      "days_until_expiration": 71,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "status": "PASS",
+      "error": null
+    },
+    "http": {
+      "url": "https://example.com",
+      "final_url": "https://example.com",
+      "status_code": 200,
+      "ttfb_ms": 103.8,
+      "total_latency_ms": 104.21,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": 577,
+      "redirect_chain": [],
+      "security_headers": {
+        "strict-transport-security": null,
+        "content-security-policy": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null
+      },
+      "missing_security_headers": [
+        "strict-transport-security",
+        "content-security-policy",
+        "x-frame-options",
+        "x-content-type-options",
+        "referrer-policy"
+      ],
+      "is_spa": false,
+      "spa_markers": [],
+      "status": "PASS",
+      "error": null
+    },
+    "browser": {
+      "executed": false,
+      "reason_for_execution": "Fast-path: Static site passed Tier 1 without requiring browser execution",
+      "page_title": null,
+      "dom_hydrated": true,
+      "console_errors": [],
+      "uncaught_exceptions": [],
+      "failed_requests": [],
+      "screenshot_path": null,
+      "interactive_elements_count": 0,
+      "render_duration_ms": 0.0,
+      "status": "PASS",
+      "error": null
+    },
+    "raw_telemetry": {}
+  },
+  "inferred_explanations": {
+    "triage_triggered": true,
+    "triage_trigger_reason": "Sub-score degradation detected (minimum dimension score: 50.0/100)",
+    "reasoning_engine": "deterministic-fallback",
+    "diagnosis": {
+      "root_cause": "Security posture deficiency: target website is missing recommended OWASP defense-in-depth headers.",
+      "incident_category": "CONFIG_DEFECT",
+      "severity": "LOW",
+      "impact_assessment": "Increased vulnerability to clickjacking, MIME-sniffing, and cross-site scripting (XSS) vectors.",
+      "remediation_steps": [
+        "Configure Strict-Transport-Security (HSTS) with 'max-age=31536000; includeSubDomains'",
+        "Add 'X-Content-Type-Options: nosniff' and 'X-Frame-Options: SAMEORIGIN'",
+        "Deploy a restrictive Content-Security-Policy (CSP) header"
+      ]
+    },
+    "confidence_score": 0.9
+  },
+  "cost_metrics": {
+    "tier1_requests_count": 3,
+    "tier2_browser_launched": false,
+    "tier3_llm_invoked": false,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "estimated_cost_usd": 6e-6
+  },
+  "total_execution_ms": 4501.85
+}
